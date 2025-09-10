@@ -1,0 +1,33 @@
+{
+  "taskId": "nextjs-3d-store-001",
+  "description": "Scaffold a Next.js e-commerce store with a React-Three-Fiber 3D product viewer.",
+  "steps": [
+    {
+      "type": "run_cmd",
+      "cmd": "npx create-next-app@latest my-3d-store --ts --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm",
+      "cwd": "/home/ahmed/projects/",
+      "notes": "Scaffold the basic Next.js application. The flags are non-interactive."
+    },
+    {
+      "type": "run_cmd",
+      "cmd": "npm install @react-three/fiber @react-three/drei three",
+      "cwd": "/home/ahmed/projects/my-3d-store",
+      "notes": "Install 3D rendering libraries."
+    },
+    {
+      "type": "create_file",
+      "path": "/home/ahmed/projects/my-3d-store/src/components/ModelViewer.tsx",
+      "content": "import { Canvas } from '@react-three/fiber';\nimport { OrbitControls, useGLTF } from '@react-three/drei';\n\nconst Model = () => {\n  // In a real app, you'd pass the model path as a prop\n  const { scene } = useGLTF('https://vazxmixjsiawhamofees.supabase.co/storage/v1/object/public/models/macbook/model.gltf');\n  return <primitive object={scene} />;\n};\n\nconst ModelViewer = () => {\n  return (\n    <Canvas style={{ height: '500px', width: '100%' }}>\n      <ambientLight intensity={0.5} />\n      <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} />\n      <pointLight position={[-10, -10, -10]} />\n      <Model />\n      <OrbitControls />\n    </Canvas>\n  );\n};\n\nuseGLTF.preload('https://vazxmixjsiawhamofees.supabase.co/storage/v1/object/public/models/macbook/model.gltf');\n\nexport default ModelViewer;"
+    },
+    {
+      "type": "create_file",
+      "path": "/home/ahmed/projects/my-3d-store/src/app/page.tsx",
+      "content": "'use client';\n\nimport dynamic from 'next/dynamic';\n\nconst ModelViewer = dynamic(() => import('@/components/ModelViewer'), { ssr: false });\n\nexport default function Home() {\n  return (\n    <main className=\"flex min-h-screen flex-col items-center justify-between p-24\">\n      <div className=\"z-10 w-full max-w-5xl items-center justify-between font-mono text-sm lg:flex\">\n        <h1 className='text-4xl font-bold'>My 3D E-commerce Store</h1>\n      </div>\n\n      <div className='my-12 w-full h-[500px]'>\n        <ModelViewer />\n      </div>\n\n      <div className=\"mb-32 grid text-center lg:mb-0 lg:w-full lg:max-w-5xl lg:grid-cols-4 lg:text-left\">\n        <p>Product details will go here.</p>\n      </div>\n    </main>\n  );\n}"
+    },
+    {
+      "type": "git_commit",
+      "msg": "feat: Scaffold Next.js app and add 3D model viewer",
+      "cwd": "/home/ahmed/projects/my-3d-store"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "agent-runner",
+  "version": "1.0.0",
+  "main": "runner.js",
+  "scripts": {
+    "start": "node runner.js",
+    "dev": "nodemon runner.js"
+  },
+  "dependencies": {
+    "execa": "^8.0.1",
+    "fs-extra": "^11.2.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

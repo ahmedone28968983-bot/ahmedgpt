@@ -1,0 +1,21 @@
+{
+  "name": "ahmedgpt-agent-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered virtual developer assistant that works like a real human programmer on the host computer.",
+  "scripts": {
+    "setup": "sh ./scripts/setup.sh",
+    "start:dev": "sh ./scripts/start-dev.sh",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "workspaces": [
+    "app-electron",
+    "backend",
+    "agent-runner"
+  ],
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "author": "Ahmed (via CodiumAI)",
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+# --- AhmedGPT Configuration ---
+# Copy this file to .env and fill in your details.
+
+# Execution Mode
+# true: Simulate execution, print commands to console without running them.
+# false: Execute commands. USE WITH CAUTION.
+DRY_RUN=true
+
+# LLM API Configuration
+# Your OpenAI API key for task planning.
+OPENAI_API_KEY=PUT_YOUR_KEY_HERE
+
+# Security Whitelists
+# Comma-separated list of absolute paths where the agent is allowed to write files.
+# Example: WHITELIST_PATHS=/home/user/projects,/home/user/another-safe-place
+WHITELIST_PATHS=/home/ahmed/projects
+
+# Comma-separated list of applications the agent is allowed to open.
+# Example: WHITELIST_APPS=code,chrome,firefox
+WHITELIST_APPS=code,chrome
+
+# Git Safety
+# true: Create a new git branch as a snapshot before starting any task.
+# false: Do not create a backup branch.
+AUTO_GIT_BACKUP=true
+
+# --- Backend Server ---
+PORT=3001
